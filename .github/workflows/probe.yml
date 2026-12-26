@@ -16,3 +16,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - run: ./gradlew writeCp --no-configuration-cache -q
       - run: javap -protected -cp "$(cat build/cp.txt)" $(grep -v '^#' api-classes.txt)
+      - name: list classes
+        run: |
+          for j in $(tr ':' '\n' < build/cp.txt); do case "$j" in *.jar) unzip -Z1 "$j" 2>/dev/null;; esac; done \
+            | grep -E '^(net/minecraft/client/renderer/texture|net/minecraft/client/gui/render|com/mojang/blaze3d/platform|com/mojang/renderpearl/api/textures|com/mojang/renderpearl/api/device)/|GuiPipeline|RenderPipelines' \
+            | grep -v '\$' | sort -u
