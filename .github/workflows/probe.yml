@@ -16,12 +16,5 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - run: ./gradlew writeCp --no-configuration-cache -q
       - run: javap -protected -cp "$(cat build/cp.txt)" $(grep -v '^#' api-classes.txt)
-      - name: list classes
-        run: |
-          for j in $(tr ':' '\n' < build/cp.txt); do case "$j" in *.jar) unzip -Z1 "$j" 2>/dev/null;; esac; done \
-            | grep -E 'CommandEncoder|SamplerCache|GpuDevice|MapTexture|^com/mojang/renderpearl/api/[A-Za-z]*\.class' \
-            | grep -v '\$' | sort -u > list.txt; cat list.txt
-      - name: signatures of found classes
-        run: javap -protected -cp "$(cat build/cp.txt)" $(sed 's/\.class$//; s#/#.#g' list.txt)
-      - name: how the map screen uploads pixels
-        run: javap -p -c -cp "$(cat build/cp.txt)" 'net.minecraft.client.resources.MapTextureManager' 'net.minecraft.client.resources.MapTextureManager$MapInstance' | grep -E 'class |Method |invoke|public|private|void' | head -150
+      - name: how text boxes turn typing on
+        run: javap -p -c -cp "$(cat build/cp.txt)" 'net.minecraft.client.gui.components.EditBox' | awk '/void setFocused\(|void setFocused/{p=1} p{print} p && /return$/{p=0}' | head -60

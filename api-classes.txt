@@ -1,5 +1,5 @@
-com.mojang.blaze3d.systems.RenderSystem
-com.mojang.renderpearl.api.textures.GpuTexture
-com.mojang.renderpearl.api.textures.FilterMode
-net.minecraft.client.renderer.texture.ExternalTextureProvider
-net.minecraft.client.renderer.texture.TextureProvider2d
+com.mojang.blaze3d.platform.TextInputManager
+com.mojang.blaze3d.platform.InputConstants
+net.minecraft.client.input.KeyEvent
+net.minecraft.client.input.InputWithModifiers
+net.minecraft.client.gui.components.events.GuiEventListener
