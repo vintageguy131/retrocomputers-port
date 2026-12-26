@@ -65,3 +65,10 @@ var bootTest = tasks.register('bootTest', JavaExec) {
     mainClass = 'BootTest'
 }
 tasks.named('check') { dependsOn bootTest }
+
+tasks.register('writeCp') {
+    dependsOn 'compileJava'
+    def cp = sourceSets.main.compileClasspath
+    def out = layout.buildDirectory.file('cp.txt')
+    doLast { out.get().asFile.text = cp.asPath }
+}
