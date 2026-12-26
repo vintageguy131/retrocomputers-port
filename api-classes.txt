@@ -1,5 +1,1 @@
-com.mojang.blaze3d.platform.TextInputManager
-com.mojang.blaze3d.platform.InputConstants
-net.minecraft.client.input.KeyEvent
-net.minecraft.client.input.InputWithModifiers
-net.minecraft.client.gui.components.events.GuiEventListener
+net.minecraft.client.Minecraft
