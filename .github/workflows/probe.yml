@@ -16,7 +16,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - run: ./gradlew writeCp --no-configuration-cache -q
       - run: javap -protected -cp "$(cat build/cp.txt)" $(grep -v '^#' api-classes.txt)
-      - name: edit box
-        run: javap -p -c -constants -cp "$(cat build/cp.txt)" 'net.minecraft.client.gui.components.EditBox' | awk '/ (void updateTextInput|boolean keyPressed)\(/{p=1} p{print} p && /^$/{p=0}' | grep -vE 'load|store|goto|dup|aload|iload' | head -90
-      - name: constants
-        run: javap -constants -cp "$(cat build/cp.txt)" 'com.mojang.blaze3d.platform.InputConstants' | grep -E 'KEY_(RETURN|NUMPADENTER|BACKSPACE|ESCAPE|HOME|END|UP|DOWN|LEFT|RIGHT|A|V) '
+      - name: text input use
+        run: |
+          javap -p -c -cp "$(cat build/cp.txt)" 'net.minecraft.client.gui.components.EditBox' | awk '/private void updateTextInput\(\)/{p=1} p{print} p && /^$/{exit}' | grep -E 'invoke|getfield|void'
+          echo ---- KeyEvent
+          javap -p -c -cp "$(cat build/cp.txt)" 'net.minecraft.client.input.KeyEvent' | grep -A4 -E 'public int (input|shortcutKey)\(\)'
+          echo ---- screens
+          javap -cp "$(cat build/cp.txt)" 'net.minecraft.client.Minecraft' 'net.minecraft.client.gui.Gui' | grep -iE 'screen|final .* gui;'
