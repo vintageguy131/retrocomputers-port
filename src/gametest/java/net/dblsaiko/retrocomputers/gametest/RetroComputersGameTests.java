@@ -45,7 +45,7 @@ public final class RetroComputersGameTests {
         FUNCTIONS.register(modBus);
         modBus.addListener(RegisterGameTestsEvent.class, event -> {
             var environment = event.registerEnvironment(id("default"));
-            event.registerTest(id("boot_forth"), new FunctionGameTestInstance(BOOT.getKey(),
+            event.registerTest(id("boot_forth"), new FunctionGameTestInstance(ResourceKey.create(Registries.TEST_FUNCTION, BOOT.getId()),
                     new TestData<>(environment, Identifier.withDefaultNamespace("empty"), 600, 0, true)));
         });
     }
@@ -121,7 +121,7 @@ public final class RetroComputersGameTests {
         for (BlockPos relative : new BlockPos[]{COMPUTER, TERMINAL, DRIVE}) {
             BlockPos pos = helper.absolutePos(relative);
             var state = level.getBlockState(pos);
-            var drops = Block.getDrops(state, level, pos, level.getBlockEntity(pos));
+            var drops = Block.getDrops(state, level, pos, level.getBlockEntity(pos), null, ItemStack.EMPTY);
             helper.assertTrue(drops.size() == 1 && drops.get(0).getItem() == state.getBlock().asItem(),
                     "wrong drops for " + state.getBlock());
         }
