@@ -15,11 +15,11 @@ jobs:
           distribution: 'temurin'
       - uses: gradle/actions/setup-gradle@v4
       - run: ./gradlew writeCp --no-configuration-cache -q
-      - run: javap -protected -cp "$(cat build/cp.txt)" $(grep -v '^#' api-classes.txt)
-      - name: text input use
+      - name: vanilla data formats
         run: |
-          javap -p -c -cp "$(cat build/cp.txt)" 'net.minecraft.client.gui.components.EditBox' | awk '/private void updateTextInput\(\)/{p=1} p{print} p && /^$/{exit}' | grep -E 'invoke|getfield|void'
-          echo ---- KeyEvent
-          javap -p -c -cp "$(cat build/cp.txt)" 'net.minecraft.client.input.KeyEvent' | grep -A4 -E 'public int (input|shortcutKey)\(\)'
-          echo ---- screens
-          javap -cp "$(cat build/cp.txt)" 'net.minecraft.client.Minecraft' 'net.minecraft.client.gui.Gui' | grep -iE 'screen|final .* gui;'
+          for f in data/minecraft/loot_table/blocks/furnace.json data/minecraft/recipe/furnace.json assets/minecraft/items/furnace.json; do
+            echo "== $f"
+            for j in $(tr ':' '\n' < build/cp.txt) $(find ~/.gradle build -name '*.jar' 2>/dev/null); do
+              if unzip -p "$j" "$f" > out.json 2>/dev/null && [ -s out.json ]; then cat out.json; echo; break; fi
+            done
+          done
