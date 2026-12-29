@@ -22,7 +22,10 @@ neoForge {
     addModdingDependenciesTo sourceSets.gametest
 
     runs {
-        client { client() }
+        client {
+            client()
+            if (System.getenv('RC_SMOKE')) systemProperty 'retrocomputers.smoke', 'true'
+        }
         server {
             server()
             programArgument '--nogui'
