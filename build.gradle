@@ -12,8 +12,14 @@ base {
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
+// Tests that run inside a real server. They are not part of the released jar.
+sourceSets {
+    gametest
+}
+
 neoForge {
     version = project.neo_version
+    addModdingDependenciesTo sourceSets.gametest
 
     runs {
         client { client() }
@@ -21,13 +27,22 @@ neoForge {
             server()
             programArgument '--nogui'
         }
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+        }
     }
 
     mods {
         "${mod_id}" {
             sourceSet(sourceSets.main)
+            sourceSet(sourceSets.gametest)
         }
     }
+}
+
+dependencies {
+    gametestImplementation sourceSets.main.output
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
@@ -64,4 +79,4 @@ var bootTest = tasks.register('bootTest', JavaExec) {
     classpath = sourceSets.test.runtimeClasspath
     mainClass = 'BootTest'
 }
-tasks.named('check') { dependsOn bootTest }
+tasks.named('check') { dependsOn bootTest, tasks.named('compileGametestJava') }
