@@ -31,9 +31,21 @@ public final class Cpu {
 
     public Cpu(CpuHost host, byte[] bootloader) {
         this.host = host;
+        coldBoot(bootloader);
+    }
+
+    /** Power-cycle: put the boot loader back in memory and point at it. Leaves the processor stopped. */
+    public void coldBoot(byte[] bootloader) {
         for (int i = 0; i < 0x100; i++) host.memStore(i + 0x400, bootloader[i] & 0xFF);
         resetAddr = 0x0400;
         brkAddr = 0x2000;
+        busOffset = 0;
+        busEnabled = false;
+        running = false;
+        timeout = false;
+        error = false;
+        waiting = false;
+        stopped = false;
         pc = resetAddr;
         reset();
     }

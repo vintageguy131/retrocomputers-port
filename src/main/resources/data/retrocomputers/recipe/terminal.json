@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IWI",
+    "WGP",
+    "ICI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "W": "#minecraft:planks",
+    "C": "minecraft:redstone",
+    "G": "minecraft:glowstone_dust",
+    "P": "minecraft:glass_pane"
+  },
+  "result": {
+    "id": "retrocomputers:terminal"
+  }
+}

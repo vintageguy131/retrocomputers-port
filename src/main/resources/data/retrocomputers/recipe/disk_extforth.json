@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DR"
+  ],
+  "key": {
+    "D": "retrocomputers:disk_forth",
+    "R": "minecraft:redstone"
+  },
+  "result": {
+    "id": "retrocomputers:disk_extforth"
+  }
+}

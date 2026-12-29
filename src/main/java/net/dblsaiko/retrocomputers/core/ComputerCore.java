@@ -1,5 +1,6 @@
 package net.dblsaiko.retrocomputers.core;
 
+import java.util.Arrays;
 import java.util.function.IntFunction;
 
 /** The computer block without any Minecraft code: processor, RAM and bus. */
@@ -13,6 +14,7 @@ public final class ComputerCore implements CpuHost, BusDevice {
     public int busId = 0;
 
     private final IntFunction<BusDevice> network;
+    private final byte[] bootloader;
     private int targetBus;
     private BusDevice cachedBus;
     private boolean allowWrite = true;
@@ -21,9 +23,35 @@ public final class ComputerCore implements CpuHost, BusDevice {
 
     public ComputerCore(byte[] bootloader, IntFunction<BusDevice> network) {
         this.network = network;
+        this.bootloader = bootloader.clone();
+        setDefaultIds();
+        this.cpu = new Cpu(this, this.bootloader);
+    }
+
+    private void setDefaultIds() {
         memory[0] = 2; // boot disk drive's bus id
         memory[1] = 1; // terminal's bus id
-        this.cpu = new Cpu(this, bootloader);
+    }
+
+    /** Clear the RAM and start over from the boot loader. */
+    public void coldBoot() {
+        Arrays.fill(memory, (byte) 0);
+        setDefaultIds();
+        targetBus = 0;
+        cachedBus = null;
+        allowWrite = true;
+        cpu.coldBoot(bootloader);
+    }
+
+    public boolean allowWrite() {
+        return allowWrite;
+    }
+
+    /** Put back the bus settings from a saved game. */
+    public void restoreBus(int target, boolean allow) {
+        targetBus = target & 0xFF;
+        cachedBus = null;
+        allowWrite = allow;
     }
 
     /** Run one game tick. @return true if anything executed */

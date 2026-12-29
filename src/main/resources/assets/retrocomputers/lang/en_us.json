@@ -1,0 +1,17 @@
+{
+  "itemGroup.retrocomputers": "RetroComputers",
+  "block.retrocomputers.computer": "Computer",
+  "block.retrocomputers.terminal": "Terminal",
+  "block.retrocomputers.disk_drive": "Disk Drive",
+  "item.retrocomputers.user_disk": "Floppy Disk",
+  "item.retrocomputers.disk_minforth": "Minimal FORTH Boot Disk",
+  "item.retrocomputers.disk_forth": "FORTH Boot Disk",
+  "item.retrocomputers.disk_extforth": "Extended FORTH Boot Disk",
+  "item.retrocomputers.disk_decompiler": "FORTH Decompiler",
+  "item.retrocomputers.disk_radio": "Transceiver Programs",
+  "item.retrocomputers.disk_sortron": "Sortron Programs",
+  "item.retrocomputers.disk_retinal": "Retinal Scanner Programs",
+  "message.retrocomputers.computer_started": "Computer on",
+  "message.retrocomputers.computer_stopped": "Computer off",
+  "message.retrocomputers.computer_restarted": "Computer restarted"
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "retrocomputers:block/disk_drive",
+  "textures": {
+    "front": "retrocomputers:block/disk_drive_front_disk"
+  }
+}
