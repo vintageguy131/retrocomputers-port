@@ -15,15 +15,17 @@ jobs:
           java-version: '25'
           distribution: 'temurin'
       - uses: gradle/actions/setup-gradle@v4
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb xdotool imagemagick libgl1-mesa-dri mesa-vulkan-drivers >/dev/null
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb xdotool imagemagick libgl1-mesa-dri libglx-mesa0 libegl1 libegl-mesa0 mesa-utils >/dev/null
       - run: ./gradlew build -q
       - name: Run the game and take screenshots
         run: |
           mkdir -p run shots
           printf 'onboardAccessibility:false\nnarrator:0\npauseOnLostFocus:false\ntutorialStep:none\nguiScale:2\nrenderDistance:4\nsimulationDistance:5\n' > run/options.txt
           export DISPLAY=:99
-          Xvfb :99 -screen 0 1280x720x24 >/dev/null 2>&1 &
+          Xvfb :99 -screen 0 1280x720x24 +extension GLX >/dev/null 2>&1 &
           sleep 3
+          glxinfo -B > out-glx.txt 2>&1 || true
+          export SDL_VIDEO_FORCE_EGL=1 LIBGL_ALWAYS_SOFTWARE=1
           RC_SMOKE=1 ./gradlew runClient --stacktrace > client.log 2>&1 &
           game=$!
           wait_for() {
@@ -53,6 +55,7 @@ jobs:
           cp shots/*.png out/ 2>/dev/null || true
           cp build/libs/*.jar out/
           grep -nE 'SMOKE|Exception|ERROR|FATAL|[Mm]issing|Unable to load|retrocomputers|Backend|Vulkan|OpenGL' client.log | head -300 > out/client-lines.txt || true
+          head -30 out-glx.txt >> out/client-lines.txt || true
           git config user.name "smoke test"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -q --orphan smoke-results
