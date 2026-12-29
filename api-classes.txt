@@ -1,3 +1,6 @@
-net.minecraft.gametest.framework.TestData
-net.minecraft.gametest.framework.FunctionGameTestInstance
-net.minecraft.gametest.framework.GameTestHelper
+net.minecraft.client.gui.screens.worldselection.WorldOpenFlows
+net.minecraft.world.level.LevelSettings
+net.minecraft.world.level.levelgen.WorldOptions
+net.minecraft.world.level.levelgen.presets.WorldPresets
+net.minecraft.client.multiplayer.MultiPlayerGameMode
+net.minecraft.client.gui.screens.TitleScreen
